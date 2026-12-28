@@ -2,7 +2,7 @@ import { BRAND_CONFIG, type Language } from '../data/brand';
 import type { ProductItem } from '../data/products';
 
 /**
- * Builds an encoded WhatsApp click-to-chat URL using the central brand number.
+ * Builds an encoded WhatsApp click-to-chat URL using the official brand number.
  */
 export function buildWhatsAppUrl(message: string): string {
   const digits = BRAND_CONFIG.whatsapp.phoneNumberDigits.replace(/\D/g, '');
@@ -16,23 +16,43 @@ export function buildWhatsAppUrl(message: string): string {
 export function getGeneralWhatsAppUrl(language: Language): string {
   const message =
     language === 'hi'
-      ? 'नमस्ते मिश्रा मसाले टीम, मुझे आपके मसालों और उपलब्ध पैक साइज़ के बारे में जानकारी चाहिए।'
-      : 'Hello Mishra Spices team, I would like to enquire about your spices and available pack sizes.';
+      ? 'नमस्ते मिश्रा मसाले टीम, मुझे थोक/लूज़ बल्क मसालों और वर्तमान दरों के बारे में जानकारी चाहिए।'
+      : 'Hello Mishra Spices team, I would like to enquire about your spices, bulk supply rates, and availability.';
   return buildWhatsAppUrl(message);
 }
 
 /**
- * Pre-filled product-specific WhatsApp enquiry link.
+ * Pre-filled product-specific WhatsApp enquiry link using the real PDF rate.
  */
 export function getProductWhatsAppUrl(
-  product: Pick<ProductItem, 'nameEn' | 'nameHi' | 'packSizes'>,
-  language: Language
+  product: Pick<ProductItem, 'nameEn' | 'nameHi' | 'priceLabel' | 'hasPublishedRate'>,
+  language: Language,
+  packOption?: string
 ): string {
-  const sizes = product.packSizes.join(', ');
+  const rateText = product.priceLabel[language];
+  const packLineHi = packOption ? ` · पैक/मात्रा: ${packOption}` : '';
+  const packLineEn = packOption ? ` · Pack/Supply: ${packOption}` : '';
   const message =
     language === 'hi'
-      ? `नमस्ते मिश्रा मसाले टीम, मुझे "${product.nameHi} (${product.nameEn})" के बारे में जानकारी चाहिए। उपलब्ध पैक साइज़: ${sizes}। कृपया विवरण साझा करें।`
-      : `Hello Mishra Spices team, I would like to enquire about ${product.nameEn} (${product.nameHi}). Listed pack sizes: ${sizes}. Please share availability and details.`;
+      ? `नमस्ते मिश्रा मसाले टीम, मुझे "${product.nameHi} (${product.nameEn})" के बारे में जानकारी चाहिए। ${
+          product.hasPublishedRate ? `सांकेतिक दर: ${rateText}` : 'दर: पूछने पर'
+        }${packLineHi}। कृपया वर्तमान उपलब्धता और ऑर्डर विवरण साझा करें।`
+      : `Hello Mishra Spices team, I would like to enquire about ${product.nameEn} (${product.nameHi}). ${
+          product.hasPublishedRate
+            ? `Indicative rate listed: ${rateText}`
+            : 'Listed as: Price on Request'
+        }${packLineEn}. No MOQ for loose bulk supply — please confirm availability and current rate.`;
+  return buildWhatsAppUrl(message);
+}
+
+/**
+ * Pre-filled custom branded / private-label packing enquiry link.
+ */
+export function getCustomPackingWhatsAppUrl(language: Language): string {
+  const message =
+    language === 'hi'
+      ? 'नमस्ते मिश्रा मसाले टीम, मुझे अपने ब्रांड नाम से कस्टम ब्रांडेड पैकिंग के MOQ और प्रक्रिया की जानकारी चाहिए।'
+      : 'Hello Mishra Spices team, I am interested in custom branded packing under my own brand name. Please share applicable MOQ and details.';
   return buildWhatsAppUrl(message);
 }
 

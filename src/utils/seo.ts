@@ -3,10 +3,14 @@ export type AppRoute =
   | '/about'
   | '/products'
   | '/quality'
+  | '/recipes'
+  | '/wholesale'
   | '/contact'
   | '/faq'
   | '/privacy'
-  | '/terms';
+  | '/terms'
+  | '/disclaimer'
+  | '/404';
 
 interface RouteSeoMeta {
   title: string;
@@ -34,6 +38,16 @@ export const ROUTE_SEO: Record<AppRoute, RouteSeoMeta> = {
     description:
       'Understand our five-step spice sourcing, cleaning, grinding, blending, and packaging journey focused on clarity and hygienic handling.',
   },
+  '/recipes': {
+    title: 'Recipes & Usage Guide — Mishra Spices',
+    description:
+      'Simple Indian cooking ideas and practical storage guidance to keep whole spices, powdered spices, and blended masalas fragrant at home.',
+  },
+  '/wholesale': {
+    title: 'Wholesale & Bulk Enquiries — Mishra Spices',
+    description:
+      'Retail, distributor, and HoReCa bulk spice enquiries with Mishra Spices. Connect directly on WhatsApp for pack options and availability.',
+  },
   '/contact': {
     title: 'Contact Us — Mishra Spices',
     description:
@@ -53,6 +67,16 @@ export const ROUTE_SEO: Record<AppRoute, RouteSeoMeta> = {
     title: 'Terms & Conditions — Mishra Spices',
     description:
       'Terms governing use of the Mishra Spices Stage 1 brand website, sample product information, and direct enquiry channels.',
+  },
+  '/disclaimer': {
+    title: 'Disclaimer — Mishra Spices',
+    description:
+      'Informational, allergen, placeholder data, and external link disclaimers for the Mishra Spices brand website.',
+  },
+  '/404': {
+    title: 'Page Not Found — Mishra Spices',
+    description:
+      'The requested page could not be found. Return to the Mishra Spices homepage or browse our product catalogue.',
   },
 };
 

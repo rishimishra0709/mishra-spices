@@ -16,15 +16,18 @@ const VALID_ROUTES: AppRoute[] = [
   '/about',
   '/products',
   '/quality',
+  '/recipes',
+  '/wholesale',
   '/contact',
   '/faq',
   '/privacy',
   '/terms',
+  '/disclaimer',
 ];
 
 function parseInitialRoute(): AppRoute {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
-  return VALID_ROUTES.includes(path as AppRoute) ? (path as AppRoute) : '/';
+  return VALID_ROUTES.includes(path as AppRoute) ? (path as AppRoute) : '/404';
 }
 
 function parseInitialCategory(): ProductCategoryId | 'all' {

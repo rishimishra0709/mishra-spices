@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ChevronDown, MessageCircle } from 'lucide-react';
-import { LanguageToggle } from '../components/ui/LanguageToggle';
+import { ChevronDown } from 'lucide-react';
 import { SectionHeading } from '../components/ui/SectionHeading';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 import { useApp } from '../context/AppContext';
 import { FAQS } from '../data/content';
 import { getGeneralWhatsAppUrl } from '../utils/whatsapp';
@@ -42,11 +42,8 @@ export function FaqPage() {
 
   return (
     <div className="animate-fade-settle">
-      <section className="border-b border-[#DFD5C5] bg-[#EDE4D4]/55">
+      <section className="border-b border-[#DDD6C4] bg-[#EFECE2]/55">
         <div className="mx-auto max-w-4xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="mb-6">
-            <LanguageToggle compact />
-          </div>
           <SectionHeading
             kicker={language === 'hi' ? 'सामान्य प्रश्न' : 'FAQ'}
             title={
@@ -65,7 +62,7 @@ export function FaqPage() {
       </section>
 
       <section className="mx-auto max-w-4xl px-5 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="divide-y divide-[#DFD5C5] border-y border-[#DFD5C5]">
+        <div className="divide-y divide-[#DDD6C4] border-y border-[#DDD6C4]">
           {FAQS.map((faq) => {
             const isOpen = openId === faq.id;
             const panelId = `faq-panel-${faq.id}`;
@@ -80,11 +77,11 @@ export function FaqPage() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenId(isOpen ? null : faq.id)}
-                    className="flex min-h-[60px] w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-[#641F2B]"
+                    className="flex min-h-[60px] w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-[#13402A]"
                   >
                     <span
                       className={`text-base font-semibold sm:text-lg ${
-                        isOpen ? 'text-[#641F2B]' : 'text-[#34302D]'
+                        isOpen ? 'text-[#13402A]' : 'text-[#1F2420]'
                       } ${
                         language === 'hi' ? 'font-display-hi' : 'font-display-en'
                       }`}
@@ -92,7 +89,7 @@ export function FaqPage() {
                       {faq.question[language]}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#641F2B] transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 text-[#13402A] transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -104,7 +101,7 @@ export function FaqPage() {
                     id={panelId}
                     role="region"
                     aria-labelledby={buttonId}
-                    className="pb-6 pr-8 text-sm leading-relaxed text-[#5F5953] sm:text-base"
+                    className="pb-6 pr-8 text-sm leading-relaxed text-[#565B53] sm:text-base"
                   >
                     {faq.answer[language]}
                   </div>
@@ -114,9 +111,9 @@ export function FaqPage() {
           })}
         </div>
 
-        <div className="mt-12 rounded-lg border border-[#DFD5C5] bg-[#FFFFFF] p-6 sm:p-8">
+        <div className="mt-12 rounded-lg border border-[#DDD6C4] bg-[#FFFFFF] p-6 sm:p-8">
           <h3
-            className={`text-lg font-semibold text-[#641F2B] ${
+            className={`text-lg font-semibold text-[#13402A] ${
               language === 'hi' ? 'font-display-hi' : 'font-display-en'
             }`}
           >
@@ -124,7 +121,7 @@ export function FaqPage() {
               ? 'कोई और प्रश्न है?'
               : 'Still have a question?'}
           </h3>
-          <p className="mt-2 text-sm text-[#5F5953]">
+          <p className="mt-2 text-sm text-[#565B53]">
             {language === 'hi'
               ? 'हमसे सीधे व्हाट्सएप पर संपर्क करें—हमें आपकी सहायता करके खुशी होगी।'
               : 'Send your question directly on WhatsApp and our team will reply with the right details.'}
@@ -133,9 +130,9 @@ export function FaqPage() {
             href={getGeneralWhatsAppUrl(language)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#641F2B] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#4B151F]"
+            className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#13402A] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[#0D2D1E]"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <WhatsAppIcon className="h-4 w-4 shrink-0" />
             <span>
               {language === 'hi' ? 'व्हाट्सएप पर पूछें' : 'Ask on WhatsApp'}
             </span>

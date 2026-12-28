@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { AlertCircle, Mail, MessageCircle, RotateCcw } from 'lucide-react';
+import { AlertCircle, Mail, RotateCcw } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { BRAND_CONFIG } from '../../data/brand';
 import {
@@ -7,6 +7,7 @@ import {
   buildMailtoUrl,
   buildWhatsAppUrl,
 } from '../../utils/whatsapp';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 interface FormValues {
   name: string;
@@ -110,15 +111,15 @@ export function ContactForm() {
     const mailtoHref = buildMailtoUrl(prepared);
 
     return (
-      <div className="rounded-lg border border-[#C99A38] bg-[#FFFFFF] p-6 sm:p-8">
+      <div className="rounded-lg border border-[#B08C45] bg-[#FFFFFF] p-6 sm:p-8">
         <div className="flex items-start gap-3">
           <AlertCircle
-            className="mt-0.5 h-5 w-5 shrink-0 text-[#641F2B]"
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#13402A]"
             aria-hidden="true"
           />
           <div>
             <h3
-              className={`text-xl font-semibold text-[#641F2B] ${
+              className={`text-xl font-semibold text-[#13402A] ${
                 language === 'hi' ? 'font-display-hi' : 'font-display-en'
               }`}
             >
@@ -126,7 +127,7 @@ export function ContactForm() {
                 ? 'आपकी पूछताछ भेजने के लिए तैयार है'
                 : 'Your enquiry is ready to send'}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#5F5953]">
+            <p className="mt-2 text-sm leading-relaxed text-[#565B53]">
               {language === 'hi'
                 ? 'इस वेबसाइट में अभी लाइव ईमेल सबमिशन सर्वर जुड़ा नहीं है, इसलिए आपका संदेश स्वतः भेजा नहीं गया है। कृपया नीचे दिए गए बटन से सीधे व्हाट्सएप या ईमेल ड्राफ्ट में अपना संदेश भेजें।'
                 : 'Direct server-side email submission is not connected in Stage 1, so this form has not transmitted your message automatically. Please continue using WhatsApp or your email app below to send your enquiry.'}
@@ -134,8 +135,8 @@ export function ContactForm() {
           </div>
         </div>
 
-        <div className="mt-6 rounded-md border border-[#DFD5C5] bg-[#F6F0E5] p-4 text-sm text-[#34302D]">
-          <p className="mb-2 text-xs font-medium tracking-[0.08em] uppercase text-[#5F5953]">
+        <div className="mt-6 rounded-md border border-[#DDD6C4] bg-[#F8F7F2] p-4 text-sm text-[#1F2420]">
+          <p className="mb-2 text-xs font-medium tracking-[0.08em] uppercase text-[#565B53]">
             {language === 'hi' ? 'तैयार संदेश सारांश' : 'Prepared message'}
           </p>
           <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
@@ -148,16 +149,16 @@ export function ContactForm() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md bg-[#641F2B] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] transition-colors hover:bg-[#4B151F]"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md bg-[#13402A] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] transition-colors hover:bg-[#0D2D1E]"
           >
-            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <WhatsAppIcon className="h-4 w-4 shrink-0" />
             <span>
               {language === 'hi' ? 'व्हाट्सएप पर भेजें' : 'Send via WhatsApp'}
             </span>
           </a>
           <a
             href={mailtoHref}
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md border border-[#343C2D] px-5 py-2.5 text-sm font-medium text-[#343C2D] transition-colors hover:bg-[#343C2D] hover:text-[#FFFFFF]"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md border border-[#13402A] px-5 py-2.5 text-sm font-medium text-[#13402A] transition-colors hover:bg-[#13402A] hover:text-[#FFFFFF]"
           >
             <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
@@ -169,7 +170,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={handleReset}
-          className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#5F5953] transition-colors hover:text-[#641F2B]"
+          className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#565B53] transition-colors hover:text-[#13402A]"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>
@@ -184,16 +185,16 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-lg border border-[#DFD5C5] bg-[#FFFFFF] p-6 sm:p-8"
+      className="rounded-lg border border-[#DDD6C4] bg-[#FFFFFF] p-6 sm:p-8"
     >
       <div className="space-y-5">
         <div>
           <label
             htmlFor="contact-name"
-            className="mb-1.5 block text-sm font-medium text-[#34302D]"
+            className="mb-1.5 block text-sm font-medium text-[#1F2420]"
           >
             {language === 'hi' ? 'नाम' : 'Name'}{' '}
-            <span className="text-[#641F2B]" aria-hidden="true">
+            <span className="text-[#13402A]" aria-hidden="true">
               *
             </span>
           </label>
@@ -210,10 +211,10 @@ export function ContactForm() {
             placeholder={
               language === 'hi' ? 'उदाहरण: राजेश शर्मा' : 'e.g. Rajesh Sharma'
             }
-            className={`w-full rounded-md border bg-[#F6F0E5]/50 px-3.5 py-2.5 text-sm text-[#34302D] placeholder:text-[#5F5953]/60 transition-colors focus:bg-[#FFFFFF] ${
+            className={`w-full rounded-md border bg-[#F8F7F2]/50 px-3.5 py-2.5 text-base text-[#1F2420] placeholder:text-[#565B53]/60 transition-colors focus:bg-[#FFFFFF] sm:text-sm ${
               errors.name
                 ? 'border-[#8C2A24]'
-                : 'border-[#DFD5C5] focus:border-[#641F2B]'
+                : 'border-[#DDD6C4] focus:border-[#13402A]'
             }`}
           />
           {errors.name ? (
@@ -231,10 +232,10 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="contact-phone"
-              className="mb-1.5 block text-sm font-medium text-[#34302D]"
+              className="mb-1.5 block text-sm font-medium text-[#1F2420]"
             >
               {language === 'hi' ? 'फ़ोन नंबर' : 'Phone number'}{' '}
-              <span className="text-[#641F2B]" aria-hidden="true">
+              <span className="text-[#13402A]" aria-hidden="true">
                 *
               </span>
             </label>
@@ -251,10 +252,10 @@ export function ContactForm() {
                 errors.phone ? 'contact-phone-error' : undefined
               }
               placeholder="+91 98XXX XXXXX"
-              className={`w-full rounded-md border bg-[#F6F0E5]/50 px-3.5 py-2.5 text-sm text-[#34302D] tabular-nums placeholder:text-[#5F5953]/60 transition-colors focus:bg-[#FFFFFF] ${
+              className={`w-full rounded-md border bg-[#F8F7F2]/50 px-3.5 py-2.5 text-base text-[#1F2420] tabular-nums placeholder:text-[#565B53]/60 transition-colors focus:bg-[#FFFFFF] sm:text-sm ${
                 errors.phone
                   ? 'border-[#8C2A24]'
-                  : 'border-[#DFD5C5] focus:border-[#641F2B]'
+                  : 'border-[#DDD6C4] focus:border-[#13402A]'
               }`}
             />
             {errors.phone ? (
@@ -271,7 +272,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="contact-email"
-              className="mb-1.5 block text-sm font-medium text-[#34302D]"
+              className="mb-1.5 block text-sm font-medium text-[#1F2420]"
             >
               {language === 'hi' ? 'ईमेल (वैकल्पिक)' : 'Email (optional)'}
             </label>
@@ -287,10 +288,10 @@ export function ContactForm() {
                 errors.email ? 'contact-email-error' : undefined
               }
               placeholder="name@example.com"
-              className={`w-full rounded-md border bg-[#F6F0E5]/50 px-3.5 py-2.5 text-sm text-[#34302D] placeholder:text-[#5F5953]/60 transition-colors focus:bg-[#FFFFFF] ${
+              className={`w-full rounded-md border bg-[#F8F7F2]/50 px-3.5 py-2.5 text-base text-[#1F2420] placeholder:text-[#565B53]/60 transition-colors focus:bg-[#FFFFFF] sm:text-sm ${
                 errors.email
                   ? 'border-[#8C2A24]'
-                  : 'border-[#DFD5C5] focus:border-[#641F2B]'
+                  : 'border-[#DDD6C4] focus:border-[#13402A]'
               }`}
             />
             {errors.email ? (
@@ -308,10 +309,10 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-message"
-            className="mb-1.5 block text-sm font-medium text-[#34302D]"
+            className="mb-1.5 block text-sm font-medium text-[#1F2420]"
           >
             {language === 'hi' ? 'संदेश' : 'Message'}{' '}
-            <span className="text-[#641F2B]" aria-hidden="true">
+            <span className="text-[#13402A]" aria-hidden="true">
               *
             </span>
           </label>
@@ -331,10 +332,10 @@ export function ContactForm() {
                 ? 'उत्पाद का नाम, आवश्यक मात्रा या अपने शहर की जानकारी लिखें...'
                 : 'Share product names, pack size interest, or city for retail/bulk enquiry...'
             }
-            className={`w-full resize-y rounded-md border bg-[#F6F0E5]/50 px-3.5 py-2.5 text-sm text-[#34302D] placeholder:text-[#5F5953]/60 transition-colors focus:bg-[#FFFFFF] ${
+            className={`w-full resize-y rounded-md border bg-[#F8F7F2]/50 px-3.5 py-2.5 text-base text-[#1F2420] placeholder:text-[#565B53]/60 transition-colors focus:bg-[#FFFFFF] sm:text-sm ${
               errors.message
                 ? 'border-[#8C2A24]'
-                : 'border-[#DFD5C5] focus:border-[#641F2B]'
+                : 'border-[#DDD6C4] focus:border-[#13402A]'
             }`}
           />
           {errors.message ? (
@@ -349,7 +350,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      <p className="mt-4 text-xs leading-relaxed text-[#5F5953]">
+      <p className="mt-4 text-xs leading-relaxed text-[#565B53]">
         {language === 'hi'
           ? 'नोट: इस चरण में ऑनलाइन ईमेल सर्वर जुड़ा नहीं है। फ़ॉर्म सत्यापित होने पर आपको व्हाट्सएप या ईमेल ड्राफ्ट के ज़रिए भेजने का विकल्प मिलेगा।'
           : 'Note: No live email server is connected in Stage 1. After validation, your message is prepared for direct WhatsApp or email handoff.'}
@@ -357,7 +358,7 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#641F2B] px-6 py-3 text-sm font-medium text-[#FFFFFF] transition-colors duration-150 hover:bg-[#4B151F] sm:w-auto"
+        className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#13402A] px-6 py-3 text-sm font-medium text-[#FFFFFF] transition-colors duration-150 hover:bg-[#0D2D1E] sm:w-auto"
       >
         <span>
           {language === 'hi'

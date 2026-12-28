@@ -12,6 +12,21 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://example-mishraspices.in/wholesale</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://example-mishraspices.in/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://example-mishraspices.in/recipes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://example-mishraspices.in/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -20,11 +35,6 @@
     <loc>https://example-mishraspices.in/quality</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://example-mishraspices.in/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://example-mishraspices.in/faq</loc>
@@ -38,6 +48,11 @@
   </url>
   <url>
     <loc>https://example-mishraspices.in/terms</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://example-mishraspices.in/disclaimer</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

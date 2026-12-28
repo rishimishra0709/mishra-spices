@@ -13,26 +13,28 @@ export function LanguageToggle({
 
   const wrapperClass =
     tone === 'dark'
-      ? 'border-[#F6F0E5]/25 bg-[#F6F0E5]/10'
-      : 'border-[#DFD5C5] bg-[#FFFFFF]';
+      ? 'border-[#F8F7F2]/25 bg-[#F8F7F2]/10'
+      : 'border-[#DDD6C4] bg-[#FFFFFF]';
 
   const activeClass =
     tone === 'dark'
-      ? 'bg-[#C99A38] text-[#1F1C19]'
-      : 'bg-[#641F2B] text-[#FFFFFF]';
+      ? 'bg-[#B08C45] text-[#1F2420]'
+      : 'bg-[#13402A] text-[#FFFFFF]';
 
   const inactiveClass =
     tone === 'dark'
-      ? 'text-[#F6F0E5]/85 hover:text-[#FFFFFF]'
-      : 'text-[#5F5953] hover:text-[#641F2B]';
+      ? 'text-[#F8F7F2]/85 hover:text-[#FFFFFF]'
+      : 'text-[#565B53] hover:text-[#13402A]';
 
-  const sizeClass = compact ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-xs';
+  const sizeClass = compact
+    ? 'px-2 py-1 text-[11px] sm:px-2.5 sm:text-xs'
+    : 'px-3 py-1.5 text-xs';
 
   return (
     <div
       role="group"
       aria-label="Language selection"
-      className={`inline-flex items-center rounded-md border p-0.5 ${wrapperClass}`}
+      className={`inline-flex shrink-0 items-center rounded-md border p-0.5 ${wrapperClass}`}
     >
       <button
         type="button"

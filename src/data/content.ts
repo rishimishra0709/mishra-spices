@@ -1,4 +1,4 @@
-import type { BilingualText } from './brand';
+import { BRAND_CONFIG, type BilingualText } from './brand';
 
 export interface ProcessStep {
   number: string;
@@ -18,6 +18,11 @@ export interface RecipeItem {
   description: BilingualText;
   spicesUsed: BilingualText;
   prepNote: BilingualText;
+  cookTime: BilingualText;
+  regionTag: BilingualText;
+  imagePath: string;
+  imageAlt: BilingualText;
+  steps: { en: string[]; hi: string[] };
   featured: boolean;
 }
 
@@ -138,48 +143,207 @@ export const WHY_CHOOSE_ITEMS: ProcessStep[] = [
 
 export const RECIPES: RecipeItem[] = [
   {
-    id: 'dal-tadka',
-    title: { en: 'Homestyle Dal Tadka', hi: 'घर जैसा दाल तड़का' },
-    subtitle: { en: 'Everyday comfort', hi: 'रोज़मर्रा का स्वाद' },
+    id: 'shahi-paneer',
+    title: { en: 'Royal Shahi Paneer', hi: 'शाही पनीर' },
+    subtitle: { en: 'North Indian classic', hi: 'उत्तर भारतीय व्यंजन' },
     description: {
-      en: 'Simmer yellow lentils with a pinch of Turmeric Powder, then finish with hot ghee tempered with Whole Cumin and Red Chilli Powder.',
-      hi: 'पीली दाल को चुटकी भर हल्दी के साथ उबालें और अंत में घी में साबुत जीरा व लाल मिर्च पाउडर का सुगंधित तड़का लगाएँ।',
+      en: 'Soft paneer cubes simmered in a silky saffron-cashew tomato gravy scented with Garam Masala, Green Cardamom, and Turmeric.',
+      hi: 'गरम मसाला, हरी इलायची और हल्दी की सुगंध से सजी मखमली काजू-टमाटर ग्रेवी में पका शाही पनीर।',
     },
     spicesUsed: {
-      en: 'Turmeric Powder · Whole Cumin · Red Chilli Powder',
-      hi: 'हल्दी पाउडर · साबुत जीरा · लाल मिर्च पाउडर',
+      en: 'Garam Masala · Green Cardamom · Turmeric Powder · Red Chilli Powder',
+      hi: 'गरम मसाला · हरी इलायची · हल्दी पाउडर · लाल मिर्च पाउडर',
     },
-    prepNote: { en: 'Serving idea for lunch or dinner', hi: 'दोपहर या रात के भोजन के लिए' },
+    prepNote: { en: 'Best with butter naan or jeera rice', hi: 'बटर नान या जीरा राइस के साथ लाजवाब' },
+    cookTime: { en: '35 Min', hi: '35 मिनट' },
+    regionTag: { en: 'Mughlai', hi: 'मुग़लई' },
+    imagePath: BRAND_CONFIG.media.recipeShahiPaneer,
+    imageAlt: {
+      en: 'North Indian Shahi Paneer in a brass bowl with saffron strands, cream swirl, butter naan, and jeera rice',
+      hi: 'पीतल के कटोरे में केसर व क्रीम से सजा शाही पनीर, बटर नान और जीरा राइस',
+    },
+    steps: {
+      en: [
+        'Bloom green cardamom, bay leaf, and cloves in warm ghee, then sauté onion, ginger, and cashew paste until fragrant.',
+        'Stir in tomato puree, Turmeric Powder, Red Chilli Powder, and Coriander Powder; cook until butter separates gently.',
+        'Fold in paneer cubes, fresh cream, and a finishing pinch of Mishra Spices Garam Masala. Serve piping hot.',
+      ],
+      hi: [
+        'गर्म घी में हरी इलायची, तेजपत्ता और लौंग भूनकर प्याज़, अदरक व काजू पेस्ट को खुशबू आने तक पकाएँ।',
+        'टमाटर प्यूरी, हल्दी, लाल मिर्च और धनिया पाउडर मिलाकर घी अलग होने तक धीमी आंच पर भूनें।',
+        'पनीर के टुकड़े, ताज़ी क्रीम और अंत में मिश्रा मसाले गरम मसाला डालकर गरमागरम परोसें।',
+      ],
+    },
     featured: true,
   },
   {
-    id: 'seasonal-sabzi',
-    title: { en: 'Aloo Gobhi Home Style', hi: 'सौंधी आलू गोभी' },
-    subtitle: { en: 'Dry skillet dish', hi: 'सूखी सब्ज़ी' },
+    id: 'butter-chicken',
+    title: { en: 'Amritsari Butter Chicken Curry', hi: 'अमृतसरी बटर चिकन करी' },
+    subtitle: { en: 'Rich & smoky gravy', hi: 'शाही व गाढ़ी ग्रेवी' },
     description: {
-      en: 'Cook cauliflower and potatoes gently with Coriander Powder, Turmeric, and a finishing spoon of Garam Masala for warm aroma.',
-      hi: 'फूलगोभी और आलू को धनिया पाउडर, हल्दी और अंत में थोड़ा गरम मसाला डालकर धीमी आंच पर पकाएँ।',
+      en: 'Tender spiced chicken folded into a velvety butter-tomato masala finished with Chicken Masala, Red Chilli, and Garam Masala.',
+      hi: 'चिकन मसाला, लाल मिर्च और गरम मसाला से तैयार मखमली टमाटर-बटर ग्रेवी में पकी स्वादिष्ट चिकन करी।',
     },
     spicesUsed: {
-      en: 'Coriander Powder · Sabzi Masala · Garam Masala',
-      hi: 'धनिया पाउडर · सब्ज़ी मसाला · गरम मसाला',
+      en: 'Chicken Masala · Red Chilli Powder · Garam Masala · Cumin Powder',
+      hi: 'चिकन मसाला · लाल मिर्च पाउडर · गरम मसाला · जीरा पाउडर',
     },
-    prepNote: { en: 'Pairs well with fresh phulka or paratha', hi: 'गरमागरम फुल्के या पराठे के साथ स्वादिष्ट' },
+    prepNote: { en: 'Pairs with lachha paratha & basmati rice', hi: 'लच्छा पराठा और बासमती चावल के साथ' },
+    cookTime: { en: '50 Min', hi: '50 मिनट' },
+    regionTag: { en: 'Punjabi', hi: 'पंजाबी' },
+    imagePath: BRAND_CONFIG.media.recipeButterChicken,
+    imageAlt: {
+      en: 'North Indian Butter Chicken curry in a hammered copper handi beside lachha paratha, basmati rice, and mint chutney',
+      hi: 'तांबे की हांडी में बटर चिकन करी, लच्छा पराठा, बासमती चावल और पुदीना चटनी',
+    },
+    steps: {
+      en: [
+        'Marinate chicken pieces with yogurt, ginger-garlic paste, Turmeric, Red Chilli Powder, and Chicken Masala for 30 minutes.',
+        'Sear lightly in butter, then simmer in slow-cooked tomato-onion gravy with Coriander Powder and Cumin Powder.',
+        'Finish with butter, a swirl of cream, and warm Garam Masala; serve beside crisp lachha paratha.',
+      ],
+      hi: [
+        'चिकन को दही, अदरक-लहसुन पेस्ट, हल्दी, लाल मिर्च और चिकन मसाला के साथ 30 मिनट मैरीनेट करें।',
+        'मक्खन में हल्का भूनकर धनिया व जीरा पाउडर के साथ टमाटर-प्याज़ की गाढ़ी ग्रेवी में पकाएँ।',
+        'अंत में मक्खन, क्रीम और गरम मसाला डालकर लच्छा पराठे के साथ परोसें।',
+      ],
+    },
+    featured: true,
+  },
+  {
+    id: 'dal-tadka',
+    title: { en: 'Punjabi Dhaba Dal Tadka', hi: 'पंजाबी ढाबा दाल तड़का' },
+    subtitle: { en: 'Everyday comfort', hi: 'रोज़मर्रा का स्वाद' },
+    description: {
+      en: 'Creamy yellow lentils simmered with Turmeric Powder and topped with sizzling ghee tadka of Whole Cumin, Hing, and Red Chilli.',
+      hi: 'हल्दी पाउडर के साथ पकी पीली दाल और घी में साबुत जीरा, हींग व लाल मिर्च का सुगंधित तड़का।',
+    },
+    spicesUsed: {
+      en: 'Turmeric Powder · Cumin Seeds · Asafoetida (Hing) · Red Chilli Powder',
+      hi: 'हल्दी पाउडर · साबुत जीरा · हींग · लाल मिर्च पाउडर',
+    },
+    prepNote: { en: 'Classic lunch or dinner staple', hi: 'दोपहर या रात के भोजन के लिए' },
+    cookTime: { en: '30 Min', hi: '30 मिनट' },
+    regionTag: { en: 'Dhaba Style', hi: 'ढाबा स्टाइल' },
+    imagePath: BRAND_CONFIG.media.recipe,
+    imageAlt: {
+      en: 'Yellow dal tadka in a bronze handi garnished with roasted cumin and whole red chilli beside flatbread',
+      hi: 'पीतल की हांडी में जीरा और साबुत लाल मिर्च तड़के वाली पीली दाल',
+    },
+    steps: {
+      en: [
+        'Pressure-cook rinsed toor and moong lentils with water, salt, and Turmeric Powder until smooth.',
+        'Heat desi ghee in a tadka pan; crackle Cumin Seeds, Asafoetida (Hing), garlic, and dried red chilli.',
+        'Turn off flame, stir in Red Chilli Powder for bright colour, and pour directly over hot dal.',
+      ],
+      hi: [
+        'धोई हुई अरहर और मूंग दाल को नमक और हल्दी पाउडर के साथ नरम होने तक पकाएँ।',
+        'तड़का पैन में देसी घी गर्म करें; जीरा, हींग, लहसुन और साबुत लाल मिर्च चटकाएँ।',
+        'आंच बंद कर रंग के लिए लाल मिर्च पाउडर मिलाएँ और गरमागरम दाल पर डालें।',
+      ],
+    },
+    featured: true,
+  },
+  {
+    id: 'pav-bhaji',
+    title: { en: 'Old Delhi Pav Bhaji', hi: 'पुरानी दिल्ली पाव भाजी' },
+    subtitle: { en: 'Street-style favourite', hi: 'स्ट्रीट फूड स्पेशल' },
+    description: {
+      en: 'Spiced mashed seasonal vegetables slow-roasted on a tawa with Pav Bhaji Masala, Red Chilli Powder, and generous butter.',
+      hi: 'मक्खन, पाव भाजी मसाला और लाल मिर्च पाउडर के साथ तवे पर भुनी स्वादिष्ट भाजी और क्रिस्पी पाव।',
+    },
+    spicesUsed: {
+      en: 'Pav Bhaji Masala · Red Chilli Powder · Coriander Powder · Cumin Powder',
+      hi: 'पाव भाजी मसाला · लाल मिर्च पाउडर · धनिया पाउडर · जीरा पाउडर',
+    },
+    prepNote: { en: 'Serve hot with toasted pav & lemon', hi: 'गरम मक्खन पाव और नींबू के साथ' },
+    cookTime: { en: '40 Min', hi: '40 मिनट' },
+    regionTag: { en: 'Street Food', hi: 'स्ट्रीट फूड' },
+    imagePath: BRAND_CONFIG.media.heroGoldenTurmeric,
+    imageAlt: {
+      en: 'Brass bowls of golden turmeric, red chilli, coriander, and cumin powders used in pav bhaji',
+      hi: 'पाव भाजी के लिए पीतल के कटोरों में सुनहरी हल्दी, लाल मिर्च, धनिया और जीरा पाउडर',
+    },
+    steps: {
+      en: [
+        'Boil potatoes, peas, carrots, and cauliflower, then mash finely on a hot griddle.',
+        'Sauté finely chopped onions, capsicum, and tomatoes in butter with Pav Bhaji Masala and Red Chilli Powder.',
+        'Blend mashed vegetables with the spice base, simmer 10 minutes, and serve with butter-toasted pav.',
+      ],
+      hi: [
+        'आलू, मटर, गाजर और फूलगोभी उबालकर अच्छी तरह मैश कर लें।',
+        'मक्खन में प्याज़, शिमला मिर्च और टमाटर भूनें; फिर पाव भाजी मसाला और लाल मिर्च डालें।',
+        'मैश की हुई सब्ज़ियाँ मिलाकर 10 मिनट धीमी आंच पर पकाएँ और भुने पाव के साथ परोसें।',
+      ],
+    },
     featured: false,
   },
   {
-    id: 'masala-chai',
-    title: { en: 'Aromatic Cardamom Chai', hi: 'इलायची वाली कड़क चाय' },
-    subtitle: { en: 'Morning ritual', hi: 'सुबह की चाय' },
+    id: 'awadhi-biryani',
+    title: { en: 'Awadhi Aromatic Biryani', hi: 'अवधी सुगंधित बिरयानी' },
+    subtitle: { en: 'Festive dum rice', hi: 'खास उत्सव व्यंजन' },
     description: {
-      en: 'Lightly crush Green Cardamom pods with a hint of Black Pepper and simmer briefly with tea leaves, milk, and water.',
-      hi: 'हरी इलायची और चुटकी भर काली मिर्च को हल्का कूटकर चायपत्ती, पानी और दूध के साथ उबालें।',
+      en: 'Long-grain basmati rice layered with spiced vegetables and whole aromatics—Shahi Jeera, Cloves, Bay Leaves, and Biryani Masala.',
+      hi: 'शाही जीरा, लौंग, तेजपत्ता और बिरयानी मसाला की खुशबू से भरपूर लज़ीज़ अवधी दम बिरयानी।',
     },
     spicesUsed: {
-      en: 'Green Cardamom · Black Pepper',
-      hi: 'हरी इलायची · काली मिर्च',
+      en: 'Biryani Masala · Black Cumin (Shahi Jeera) · Cloves · Bay Leaves · Black Cardamom',
+      hi: 'बिरयानी मसाला · शाही जीरा · लौंग · तेजपत्ता · बड़ी इलायची',
     },
-    prepNote: { en: 'Warming evening beverage', hi: 'शाम की थकान मिटाने वाला पेय' },
+    prepNote: { en: 'Enjoy with mint raita & onion salad', hi: 'पुदीना रायता और सलाद के साथ' },
+    cookTime: { en: '55 Min', hi: '55 मिनट' },
+    regionTag: { en: 'Awadhi', hi: 'अवधी' },
+    imagePath: BRAND_CONFIG.media.heroWholeAromatics,
+    imageAlt: {
+      en: 'Whole green cardamom, cloves, cinnamon sticks, star anise, and black pepper used for Awadhi biryani',
+      hi: 'अवधी बिरयानी के लिए हरी इलायची, लौंग, दालचीनी, चक्रफूल और काली मिर्च',
+    },
+    steps: {
+      en: [
+        'Par-boil soaked basmati rice with Bay Leaves, Cloves, Black Cardamom, and Shahi Jeera until 70% done.',
+        'Simmer seasonal vegetables or paneer with yogurt, golden fried onions, and Biryani Masala.',
+        'Layer rice and masala in a heavy pot, seal tightly, and cook on low dum heat for 15 minutes.',
+      ],
+      hi: [
+        'भिगोए बासमती चावल को तेजपत्ता, लौंग, बड़ी इलायची और शाही जीरा के साथ 70% उबाल लें।',
+        'दही, भुने प्याज़ और बिरयानी मसाला में सब्ज़ियों या पनीर को भूनें।',
+        'चावल और मसाले की परत लगाकर बर्तन बंद करें और 15 मिनट धीमी दम आंच पर पकाएँ।',
+      ],
+    },
+    featured: false,
+  },
+  {
+    id: 'lucknowi-masala-curry',
+    title: { en: 'Spiced Masala Curry', hi: 'पारंपरिक मसाला करी' },
+    subtitle: { en: 'Slow-cooked homestyle', hi: 'धीमी आंच का स्वाद' },
+    description: {
+      en: 'Deeply roasted onion-tomato curry lifted with Meat Masala, freshly cracked Black Pepper, Cinnamon, and Coriander Powder.',
+      hi: 'मीट मसाला, ताज़ी काली मिर्च, दालचीनी और धनिया पाउडर के मेल से बनी गाढ़ी पारंपरिक करी।',
+    },
+    spicesUsed: {
+      en: 'Meat Masala · Black Pepper · Cinnamon · Coriander Powder',
+      hi: 'मीट मसाला · काली मिर्च · दालचीनी · धनिया पाउडर',
+    },
+    prepNote: { en: 'Weekend family feast dish', hi: 'वीकेंड के खास भोजन के लिए' },
+    cookTime: { en: '60 Min', hi: '60 मिनट' },
+    regionTag: { en: 'Lucknowi', hi: 'लखनवी' },
+    imagePath: BRAND_CONFIG.media.heroMasalaBlend,
+    imageAlt: {
+      en: 'Freshly ground dark masala blend beside a brass mortar and pestle with dried chillies',
+      hi: 'पीतल के खलबत्ते और सूखी लाल मिर्च के साथ पारंपरिक मसाला मिश्रण',
+    },
+    steps: {
+      en: [
+        'Brown sliced onions slowly with Cinnamon, Cloves, and freshly crushed Black Pepper in mustard oil or ghee.',
+        'Add Meat Masala, Turmeric, Red Chilli, and Coriander Powder, stirring until rich and glossy.',
+        'Simmer gently covered until tender and deeply aromatic; serve warm with tandoori roti or steamed rice.',
+      ],
+      hi: [
+        'सरसों के तेल या घी में दालचीनी, लौंग और कुटी काली मिर्च के साथ प्याज़ को सुनहरा भूनें।',
+        'मीट मसाला, हल्दी, लाल मिर्च और धनिया पाउडर मिलाकर मसाला अच्छे से भूनें।',
+        'ढककर धीमी आंच पर पकने दें और रोटी या चावल के साथ गरमागरम परोसें।',
+      ],
+    },
     featured: false,
   },
 ];
@@ -210,23 +374,23 @@ export const FAQS: FaqItem[] = [
   {
     id: 'faq-bulk',
     question: {
-      en: 'Do you accept retail, distributor, or bulk enquiries?',
-      hi: 'क्या आप खुदरा, डिस्ट्रीब्यूटर या थोक पूछताछ स्वीकार करते हैं?',
+      en: 'Is there a minimum order quantity (MOQ) for bulk or custom branded packing?',
+      hi: 'क्या लूज़ बल्क या कस्टम ब्रांडेड पैकिंग के लिए कोई न्यूनतम ऑर्डर मात्रा (MOQ) है?',
     },
     answer: {
-      en: 'Yes. Retailers, distributors, and catering buyers are welcome to reach out via WhatsApp or the Contact page with their city and approximate quantity requirement.',
-      hi: 'जी हाँ। खुदरा विक्रेता, डिस्ट्रीब्यूटर और कैटरिंग खरीदार अपने शहर और आवश्यकता की जानकारी के साथ व्हाट्सएप या संपर्क पेज के ज़रिए पूछताछ कर सकते हैं।',
+      en: 'There is No MOQ for loose bulk supply. Custom branded packing (packed under your own brand name) carries an MOQ, and applicable details are shared on call or WhatsApp (+91 9122433365).',
+      hi: 'लूज़ बल्क सप्लाई के लिए कोई MOQ नहीं है। कस्टम ब्रांडेड पैकिंग (आपके अपने ब्रांड नाम से पैकिंग) पर MOQ लागू होता है, जिसकी जानकारी कॉल या व्हाट्सएप (+91 9122433365) पर साझा की जाती है।',
     },
   },
   {
     id: 'faq-placeholders',
     question: {
-      en: 'Why do pack sizes and contact numbers say placeholder?',
-      hi: 'कुछ पैक साइज़ और संपर्क नंबर पर प्लेसहोल्डर क्यों लिखा है?',
+      en: 'Are the prices shown on the website final?',
+      hi: 'क्या वेबसाइट पर दिखाई गई कीमतें अंतिम हैं?',
     },
     answer: {
-      en: 'To remain completely honest and accurate, we never publish invented prices, certifications, reviews, or phone numbers. Placeholder labels mark details waiting for final confirmation from the Mishra Spices team.',
-      hi: 'पूरी ईमानदारी और सटीकता बनाए रखने के लिए हम कोई भी काल्पनिक मूल्य, प्रमाणपत्र, समीक्षा या नंबर नहीं दिखाते। प्लेसहोल्डर उन जानकारियों को चिह्नित करते हैं जिनकी आधिकारिक पुष्टि अभी बाकी है।',
+      en: 'All listed ₹/kg rates are transcribed directly from our official rate catalogue PDF and are indicative. Final rates are confirmed at the time of order. Free shipping is available on orders up to ₹649.',
+      hi: 'वेबसाइट पर दिखाए गए सभी ₹/किग्रा दर आधिकारिक PDF कैटलॉग से लिए गए हैं और सांकेतिक हैं। अंतिम दर ऑर्डर के समय पुष्टि की जाती है। ₹649 तक के ऑर्डर पर मुफ़्त शिपिंग उपलब्ध है।',
     },
   },
   {

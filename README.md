@@ -6,17 +6,17 @@ A bilingual (English & Hindi), WhatsApp-enquiry-focused brand landing website fo
 
 ## Key Features
 
-- **8 Complete Pages:** Home (12 ordered sections), About Us, Products (filterable & searchable), Quality & Manufacturing, Contact Us, FAQ (accessible accordion + `FAQPage` JSON-LD), Privacy Policy, and Terms & Conditions.
-- **Bilingual (EN / हिन्दी):** Both English and Hindi taglines appear prominently in the hero, and a segmented language switcher updates copy, metadata, and WhatsApp enquiry text across the site.
-- **Honest Placeholder Data:** Zero fabricated prices, fake ratings, fake reviews, invented certifications, or unsupported health claims. Sample catalogue listings and contact fields are clearly marked for owner confirmation.
-- **WhatsApp-First Conversion:** Central WhatsApp configuration in `src/data/brand.ts`, floating enquiry trigger on every route, hero CTA, product-specific pre-filled enquiry links, and contact page handoff.
+- **12 Routes (11 Indexed + 404):** Home (animated Ken Burns hero slideshow + curated sections), Products (30-item PDF catalogue with Cards & Rate Sheet views, search, category filters, and PDF download), About Us, Quality & Manufacturing, Recipes, Wholesale & Custom Branded Packing, Contact Us, FAQ (accessible accordion + `FAQPage` JSON-LD), Privacy Policy, Terms & Conditions, Disclaimer, and a custom 404 page.
+- **Navbar Language Switcher (EN / हिन्दी):** Both English and Hindi taglines appear prominently in the hero, and a single `EN / हिन्दी` toggle in the top navbar updates copy, metadata, and WhatsApp enquiry text across the site.
+- **Real Product Catalogue & Commercial Terms:** Populated directly from `public/assets/aistudio/Misra_Spices_Updated_Product_Catalogue_v2_0fae767a.pdf` (30 spices across Whole, Powdered, and Blended categories, 7 published ₹/kg indicative rates, 23 Price on Request, No MOQ for loose bulk supply, custom branded packing terms, and free shipping on orders up to ₹649.). Zero fake ratings, fake reviews, invented certifications, or unsupported health claims.
+- **WhatsApp-First Conversion:** Official WhatsApp SVG mark across all buttons, central official Call/WhatsApp number (`+91 9122433365`, clickable `tel:` links), floating enquiry trigger on every route, hero CTA, per-product/per-row pre-filled enquiry links, and contact page handoff.
 - **Honest Contact Form:** Client-side validation for Name, Phone, optional Email, and Message. Discloses clearly that no backend email endpoint is wired in Stage 1 and prepares a one-click WhatsApp or `mailto:` handoff instead of showing a fake confirmation.
-- **SEO & Accessibility:** Route-specific `<title>`, meta description, Open Graph/Twitter tags, canonical URLs, accurate `Organization` and `FAQPage` JSON-LD, `public/sitemap.xml`, `public/robots.txt`, keyboard focus rings, `prefers-reduced-motion` support, and resilient image fallbacks.
+- **Responsive & Accessible:** Mobile-first layout with tablet-friendly navbar breakpoint (`lg:`), stacked mobile rate sheet, horizontal scrollable category rail, iOS-safe input sizing, route-specific `<title>` / OG / Twitter / canonical tags, `Organization` and `FAQPage` JSON-LD, `public/sitemap.xml`, `public/robots.txt`, keyboard focus rings, `prefers-reduced-motion` support, and resilient image fallbacks.
 
 ## Tech Stack
 
 - **Runtime:** React 19, Vite 8, TypeScript, Tailwind CSS v4
-- **Icons:** Lucide React
+- **Icons:** Lucide React + custom official WhatsApp SVG mark (`WhatsAppIcon.tsx`)
 - **Fonts:** Playfair Display, Inter, Noto Serif Devanagari, Noto Sans Devanagari (Google Fonts)
 
 *(Note: Components, data modules, and utilities are deliberately decoupled from Vite so they can migrate cleanly to Next.js App Router when moving into Stage 2 ecommerce.)*
@@ -37,13 +37,13 @@ npm run build
 
 ## Required Pre-Launch Configuration
 
-Before publishing publicly, update the placeholder values below:
+Official phone/WhatsApp (`+91 9122433365`) and the 30-item PDF product catalogue are already wired in. Before publishing publicly, finish updating these remaining items:
 
-1. **WhatsApp Number & Contact Info:** Edit `src/data/brand.ts` (`whatsapp.phoneNumberDigits`, `whatsapp.displayNumber`, `contact.email`, `contact.location`, `contact.hours`).
-2. **Product Catalogue:** Update `src/data/products.ts` with official product names, confirmed ingredient lists, pack sizes, and final product photographs. Set `isPlaceholder: false` on confirmed items.
-3. **Production Domain in SEO Files:** Replace `example-mishraspices.in` in `public/robots.txt` and `public/sitemap.xml`.
+1. **Email, Office Address & Hours:** Replace the placeholder values for `contact.email`, `contact.location`, and `contact.hours` in `src/data/brand.ts`.
+2. **Final Product Photography & Rate Confirmation:** Replace illustrative product imagery where custom photography is available and keep `src/data/products.ts` and the linked PDF synchronized when rates change.
+3. **Production Domain in SEO Files:** Replace `example-mishraspices.in` in `public/robots.txt`, `public/sitemap.xml`, and `src/utils/seo.ts`.
 4. **Live Contact Form Delivery (Optional):** Connect an approved backend email/form endpoint (e.g., serverless route with Resend, Postmark, or SMTP), set `contactForm.backendConnected: true` in `src/data/brand.ts`, and update `ContactForm.tsx` to send the `POST` request with proper error handling.
-5. **Legal Pages:** Have `PrivacyPage.tsx` and `TermsPage.tsx` reviewed by qualified legal counsel before launch.
+5. **Legal Pages:** Have `PrivacyPage.tsx`, `TermsPage.tsx`, and `DisclaimerPage.tsx` reviewed by qualified legal counsel before launch.
 
 ## Deployment (Vercel / Static Hosting)
 

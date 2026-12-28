@@ -1,279 +1,327 @@
-import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+  ArrowRight,
+  Download,
+  Mail,
+  MapPin,
+  Package,
+  Phone,
+  Truck,
+} from 'lucide-react';
 import { ContactForm } from '../components/contact/ContactForm';
+import { HeroSlideshow } from '../components/home/HeroSlideshow';
+import { ProductCarousel } from '../components/home/ProductCarousel';
+import { ZaikaZoneSection } from '../components/home/ZaikaZoneSection';
+import { CatalogueRateSheet } from '../components/products/CatalogueRateSheet';
 import { CategoryCard } from '../components/products/CategoryCard';
-import { ProductCard } from '../components/products/ProductCard';
-import { LanguageToggle } from '../components/ui/LanguageToggle';
-import { ResilientImage } from '../components/ui/ResilientImage';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { SectionHeading } from '../components/ui/SectionHeading';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 import { useApp } from '../context/AppContext';
 import { BRAND_CONFIG } from '../data/brand';
-import {
-  MANUFACTURING_STEPS,
-  PURITY_PILLARS,
-  RECIPES,
-  WHY_CHOOSE_ITEMS,
-} from '../data/content';
+import { MANUFACTURING_STEPS, PURITY_PILLARS } from '../data/content';
 import { PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
-import { getGeneralWhatsAppUrl } from '../utils/whatsapp';
+import {
+  getCustomPackingWhatsAppUrl,
+  getGeneralWhatsAppUrl,
+} from '../utils/whatsapp';
 
 export function HomePage() {
   const { language, navigate } = useApp();
   const whatsappUrl = getGeneralWhatsAppUrl(language);
-  const featuredProducts = PRODUCTS.filter(
-    (item) => item.featured && item.displayStatus === 'active'
-  );
-  const leadRecipe = RECIPES[0];
-  const secondaryRecipes = RECIPES.slice(1);
+  const publishedRateItems = PRODUCTS.filter((item) => item.hasPublishedRate);
 
   return (
     <div className="animate-fade-settle">
-      {/* 2. Premium Bilingual Hero Section */}
-      <section className="relative overflow-hidden border-b border-[#DFD5C5] bg-[#F6F0E5]">
-        {/* Full-bleed desktop editorial photography behind measured left scrim */}
-        <div className="absolute inset-0 hidden lg:block">
-          <img
-            src={BRAND_CONFIG.media.hero}
-            alt="Whole spices and brass bowls of turmeric, red chilli, and coriander powder on warm travertine stone"
-            loading="eager"
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-right"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#F6F0E5] via-[#F6F0E5]/95 to-[#F6F0E5]/10"
-          />
-        </div>
+      {/* 1. Animated Spice Photography Hero */}
+      <HeroSlideshow language={language}>
+        <div className="max-w-xl">
+          <p className="mb-4 text-xs font-semibold tracking-[0.14em] uppercase text-[#B08C45]">
+            {BRAND_CONFIG.market[language]}
+            <span aria-hidden="true" className="mx-2 text-[#13402A]/35">
+              ·
+            </span>
+            {language === 'hi' ? 'भारतीय मसाले' : 'Finest Indian Flavors'}
+          </p>
 
-        <div className="relative mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
-          <div className="max-w-xl">
-            <div className="mb-8 flex flex-wrap items-center gap-4">
-              <LanguageToggle compact />
-              <span className="text-xs font-medium text-[#5F5953]">
-                {BRAND_CONFIG.market[language]}
-                <span aria-hidden="true" className="mx-2">
-                  ·
-                </span>
-                {language === 'hi' ? 'भारतीय मसाले' : 'Indian Spices'}
+          <h1 className="font-display-en text-[2.25rem] font-semibold leading-[1.08] tracking-tight text-[#13402A] sm:text-5xl lg:text-[3.75rem]">
+            {BRAND_CONFIG.tagline.en}
+          </h1>
+          <p className="mt-3 font-display-hi text-xl font-medium leading-snug text-[#6A1B1F] sm:text-3xl">
+            {BRAND_CONFIG.tagline.hi}
+          </p>
+
+          <p className="mt-5 text-[15px] leading-relaxed text-[#1F2420] sm:text-lg">
+            {BRAND_CONFIG.heroSubcopy.en}
+          </p>
+          <p className="mt-2 font-body-hi text-sm leading-relaxed text-[#565B53] sm:text-base">
+            {BRAND_CONFIG.heroSubcopy.hi}
+          </p>
+
+          <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-md bg-[#13402A] px-6 py-3 text-sm font-semibold tracking-[0.06em] uppercase text-[#FFFFFF] shadow-sm transition-colors duration-150 hover:bg-[#0D2D1E] sm:w-auto"
+            >
+              <WhatsAppIcon className="h-4 w-4 shrink-0" />
+              <span className="whitespace-nowrap">ENQUIRE ON WHATSAPP</span>
+            </a>
+
+            <a
+              href="/products"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/products');
+              }}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 text-sm font-semibold text-[#13402A] underline decoration-[#B08C45] underline-offset-4 transition-colors hover:text-[#6A1B1F] sm:justify-start"
+            >
+              <span>
+                {language === 'hi' ? 'उत्पाद देखें' : 'Explore products'}
               </span>
-            </div>
-
-            <h1 className="font-display-en text-4xl font-semibold leading-[1.1] tracking-tight text-[#641F2B] sm:text-5xl lg:text-[3.5rem]">
-              {BRAND_CONFIG.tagline.en}
-            </h1>
-            <p className="mt-3 font-display-hi text-2xl font-medium leading-snug text-[#343C2D] sm:text-3xl">
-              {BRAND_CONFIG.tagline.hi}
-            </p>
-
-            <p className="mt-6 text-base leading-relaxed text-[#34302D] sm:text-lg">
-              {BRAND_CONFIG.heroSubcopy.en}
-            </p>
-            <p className="mt-2 font-body-hi text-base leading-relaxed text-[#5F5953]">
-              {BRAND_CONFIG.heroSubcopy.hi}
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-5">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-[#641F2B] px-6 py-3 text-sm font-semibold tracking-[0.06em] uppercase text-[#FFFFFF] transition-colors duration-150 hover:bg-[#4B151F]"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="whitespace-nowrap">ENQUIRE ON WHATSAPP</span>
-              </a>
-
-              <a
-                href="/products"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('/products');
-                }}
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#34302D] underline decoration-[#C99A38] underline-offset-4 transition-colors hover:text-[#641F2B]"
-              >
-                <span>
-                  {language === 'hi' ? 'उत्पाद देखें' : 'Explore products'}
-                </span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          {/* Mobile & Tablet Hero Photography Frame */}
-          <div className="mt-10 overflow-hidden rounded-lg border border-[#DFD5C5] lg:hidden">
-            <ResilientImage
-              src={BRAND_CONFIG.media.hero}
-              alt="Whole spices and brass bowls of turmeric, red chilli, and coriander powder on warm travertine stone"
-              loading="eager"
-              fallbackLabel="Mishra Spices"
-              className="aspect-[16/10] w-full"
-            />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
-      </section>
+      </HeroSlideshow>
 
-      {/* 3. Product Categories Section */}
+      {/* 2. Simple Shop by Category */}
       <section
         id="categories"
-        className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24"
+        className="mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20"
       >
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <SectionHeading
             kicker={language === 'hi' ? 'उत्पाद श्रेणियाँ' : 'Shop by Category'}
             title={
               language === 'hi'
-                ? 'हर भारतीय रसोई के लिए तीन मूल श्रेणियाँ'
-                : 'Three Essential Categories for Indian Kitchens'
-            }
-            description={
-              language === 'hi'
-                ? 'तड़के के लिए खड़े मसाले, रोज़ाना के पिसे मसाले और खास व्यंजनों के लिए संतुलित ब्लेंडेड मसाले।'
-                : 'Whole spices for tempering, everyday powdered staples, and balanced traditional blends.'
+                ? 'हर रसोई के लिए तीन मूल श्रेणियाँ'
+                : 'Three Essential Spice Categories'
             }
             language={language}
           />
           <button
             type="button"
             onClick={() => navigate('/products')}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#641F2B] transition-colors hover:text-[#4B151F]"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-[#13402A] transition-colors hover:text-[#6A1B1F]"
           >
             <span>
-              {language === 'hi' ? 'सभी उत्पाद देखें' : 'View full catalogue'}
+              {language === 'hi' ? 'सभी उत्पाद देखें' : 'View all 30 spices'}
             </span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
           {PRODUCT_CATEGORIES.map((category) => (
             <CategoryCard key={category.id} category={category} />
           ))}
         </div>
       </section>
 
-      {/* 4. Featured Products Section */}
+      {/* 3. Sliding Product Showcase (Rakesh Masala–inspired clean carousel) */}
       <section
         id="featured-products"
-        className="border-y border-[#DFD5C5] bg-[#EDE4D4]/55"
+        className="border-y border-[#DDD6C4] bg-[#EFECE2]/65"
       >
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
             <SectionHeading
-              kicker={language === 'hi' ? 'प्रमुख उत्पाद' : 'Featured Products'}
+              kicker={language === 'hi' ? 'हमारा संग्रह' : 'Our Spices Range'}
               title={
                 language === 'hi'
-                  ? 'रोज़मर्रा के मसालों का हमारा नमूना संग्रह'
-                  : 'Everyday Staples from Our Sample Range'
+                  ? 'लोकप्रिय मसाले एवं थोक दरें'
+                  : 'Featured Spices & Bulk Rates'
               }
               description={
                 language === 'hi'
-                  ? 'नीचे दिखाए गए उत्पाद और पैक साइज़ नमूना विवरण हैं। आधिकारिक पुष्टि के बाद ये अपडेट होंगे—कीमत या उपलब्धता के लिए व्हाट्सएप पर पूछें।'
-                  : 'Products and pack sizes shown below are clearly marked sample entries awaiting final confirmation. Reach us on WhatsApp for availability.'
+                  ? 'लूज़ बल्क सप्लाई पर कोई न्यूनतम ऑर्डर (MOQ) नहीं। दाएँ-बाएँ स्लाइड करके मसाले देखें।'
+                  : 'Slide through our everyday whole, powdered, and blended spices. No MOQ for loose bulk supply.'
               }
               language={language}
             />
-            <button
-              type="button"
-              onClick={() => navigate('/products')}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#641F2B] underline decoration-[#C99A38] underline-offset-4 hover:text-[#4B151F]"
-            >
-              <span>
-                {language === 'hi' ? 'संपूर्ण सूची देखें' : 'Browse all products'}
-              </span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. About Mishra Spices */}
-      <section
-        id="about"
-        className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24"
-      >
-        <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <ResilientImage
-              src={BRAND_CONFIG.media.manufacturing}
-              alt="Clean stainless steel trays holding whole turmeric rhizomes, cumin seeds, and dried red chillies beside a grinding stone"
-              fallbackLabel={BRAND_CONFIG.name[language]}
-              className="aspect-[16/10] w-full rounded-lg border border-[#DFD5C5] lg:h-full lg:aspect-auto"
-            />
-          </div>
-
-          <div className="flex flex-col justify-center lg:col-span-6">
-            <SectionHeading
-              kicker={language === 'hi' ? 'हमारे बारे में' : 'About Mishra Spices'}
-              title={
-                language === 'hi'
-                  ? 'पारंपरिक भारतीय स्वाद, आधुनिक स्पष्टता के साथ।'
-                  : 'Traditional Indian Flavours, Presented with Clarity.'
-              }
-              language={language}
-            />
-            <p className="mt-5 text-base leading-relaxed text-[#34302D]">
-              {language === 'hi'
-                ? 'मिश्रा मसाले भारतीय घरों की रसोई के लिए खड़े मसालों, पिसे मसालों और ब्लेंडेड मसालों की विश्वसनीय श्रृंखला तैयार करने पर केंद्रित है। हमारा दृष्टिकोण सरल है: प्राकृतिक सुगंध का सम्मान, स्वच्छ रखरखाव और ग्राहकों से ईमानदार संवाद।'
-                : 'Mishra Spices focuses on whole spices, powdered spices, and blended masalas shaped for everyday Indian cooking. Our approach is straightforward: respect natural aroma, maintain clean handling practices, and speak honestly with every household and buyer.'}
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-[#5F5953]">
-              {language === 'hi'
-                ? 'इस पहले चरण की वेबसाइट का उद्देश्य आपको हमारे ब्रांड और श्रेणियों से परिचित कराना तथा व्हाट्सएप के माध्यम से सीधी बातचीत शुरू करना है।'
-                : 'This Stage 1 website introduces our product categories and philosophy while giving households, retailers, and distributors a direct line to enquire on WhatsApp.'}
-            </p>
-            <div className="mt-8">
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              <a
+                href={BRAND_CONFIG.cataloguePdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                className="inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-md border border-[#13402A] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#13402A] transition-colors hover:bg-[#13402A] hover:text-[#FFFFFF]"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {language === 'hi' ? 'PDF दर सूची' : 'Rate Sheet PDF'}
+                </span>
+              </a>
               <button
                 type="button"
-                onClick={() => navigate('/about')}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#641F2B] px-5 py-2.5 text-sm font-medium text-[#641F2B] transition-colors hover:bg-[#641F2B] hover:text-[#FFFFFF]"
+                onClick={() => navigate('/products')}
+                className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap px-2 text-sm font-semibold text-[#13402A] underline decoration-[#B08C45] underline-offset-4 hover:text-[#6A1B1F]"
               >
                 <span>
                   {language === 'hi'
-                    ? 'मिश्रा मसाले के बारे में और पढ़ें'
-                    : 'Read more about us'}
+                    ? `सभी ${PRODUCTS.length} उत्पाद`
+                    : `Full ${PRODUCTS.length}-item catalogue`}
                 </span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
+
+          <div className="mt-9">
+            <ProductCarousel />
+          </div>
         </div>
       </section>
 
-      {/* 6. Our Promise of Purity */}
-      <section className="bg-[#641F2B] text-[#FFFFFF]">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
+      {/* 4. Clean Indicative Bulk Rate Card Preview */}
+      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <CatalogueRateSheet
+          products={publishedRateItems}
+          compact
+          heading={
+            language === 'hi'
+              ? 'प्रकाशित थोक दर कार्ड (7 प्रमुख मसाले)'
+              : 'Published Bulk Rates — 7 Core Spices'
+          }
+        />
+
+        <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-xl border border-[#DDD6C4] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:p-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#1F2420]">
+            <span className="inline-flex items-center gap-2 font-medium text-[#13402A]">
+              <Package className="h-4 w-4 text-[#B08C45]" aria-hidden="true" />
+              {language === 'hi'
+                ? 'कस्टम ब्रांडेड पैकिंग उपलब्ध'
+                : 'Custom branded packing available'}
+            </span>
+            <span className="inline-flex items-center gap-2 text-[#565B53]">
+              <Truck className="h-4 w-4 text-[#B08C45]" aria-hidden="true" />
+              {BRAND_CONFIG.commercialTerms.shippingOffer[language]}
+            </span>
+          </div>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <a
+              href={getCustomPackingWhatsAppUrl(language)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md border border-[#13402A] px-4 py-2 text-xs font-semibold text-[#13402A] transition-colors hover:bg-[#13402A] hover:text-[#FFFFFF] sm:w-auto"
+            >
+              <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>
+                {language === 'hi' ? 'कस्टम पैकिंग पूछें' : 'Custom Packing'}
+              </span>
+            </a>
+            <button
+              type="button"
+              onClick={() => navigate('/products')}
+              className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-[#13402A] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0D2D1E] sm:w-auto"
+            >
+              <span>
+                {language === 'hi'
+                  ? 'पूरी सूची देखें'
+                  : 'View All 30 Rates'}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Simple Brand Story + Ornate Heritage Crest */}
+      <section
+        id="about"
+        className="border-y border-[#DDD6C4] bg-[#FFFFFF]"
+      >
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <div className="flex flex-col items-center justify-center lg:col-span-5">
+              <div className="flex aspect-square w-full max-w-[340px] items-center justify-center rounded-full bg-[#FAF7F2] p-3 ring-1 ring-[#DDD6C4]">
+                <BrandLogo
+                  variant="crest"
+                  alt="Mishra Spices ornate peacock and spices heritage emblem"
+                  className="h-full w-full"
+                />
+              </div>
+              <p className="mt-4 text-center text-xs font-medium tracking-[0.14em] uppercase text-[#B08C45]">
+                {language === 'hi'
+                  ? 'शुद्ध मसाले · असली स्वाद'
+                  : 'Finest Indian Flavors'}
+              </p>
+            </div>
+
+            <div className="lg:col-span-7">
+              <SectionHeading
+                kicker={language === 'hi' ? 'हमारे बारे में' : 'About Mishra Spices'}
+                title={
+                  language === 'hi'
+                    ? 'पारंपरिक भारतीय स्वाद, साफ़ और ईमानदार प्रस्तुति।'
+                    : 'Traditional Indian Flavours, Honest Quality.'
+                }
+                language={language}
+              />
+              <p className="mt-5 text-base leading-relaxed text-[#1F2420]">
+                {language === 'hi'
+                  ? 'मिश्रा मसाले भारतीय घरों की रसोई और थोक खरीदारों के लिए खड़े मसालों, पिसे मसालों और ब्लेंडेड मसालों की विश्वसनीय श्रृंखला तैयार करता है। हमारा दृष्टिकोण सरल है: प्राकृतिक सुगंध का सम्मान, स्वच्छ रखरखाव और सीधी बातचीत।'
+                  : 'Mishra Spices supplies whole spices, powdered spices, and blended masalas crafted for everyday Indian cooking and trade buyers. Our approach is simple: respect natural aroma, maintain hygienic handling, and communicate honestly.'}
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-[#565B53] sm:text-base">
+                {language === 'hi'
+                  ? 'थोक विक्रेताओं, रेस्तरां, होटलों, कैटरर्स और नए खाद्य व्यवसायों के लिए खुले बल्क ऑर्डर (बिना MOQ) और कस्टम ब्रांडेड पैकिंग की सुविधा उपलब्ध है।'
+                  : 'Suitable for wholesalers, distributors, restaurants, caterers, and emerging food brands — with no MOQ for loose bulk supply and custom branded packing available on request.'}
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => navigate('/about')}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#13402A] px-5 py-2.5 text-sm font-semibold text-[#13402A] transition-colors hover:bg-[#13402A] hover:text-[#FFFFFF]"
+                >
+                  <span>
+                    {language === 'hi' ? 'हमारी कहानी पढ़ें' : 'Read our story'}
+                  </span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/wholesale')}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-sm font-semibold text-[#6A1B1F] underline decoration-[#B08C45] underline-offset-4 hover:text-[#13402A]"
+                >
+                  <span>
+                    {language === 'hi'
+                      ? 'थोक व कस्टम पैकिंग'
+                      : 'Wholesale & custom packing'}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Calm Deep Forest Green Promise Strip */}
+      <section className="bg-[#13402A] text-[#FFFFFF]">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
           <SectionHeading
             theme="dark"
-            kicker={language === 'hi' ? 'हमारा संकल्प' : 'Our Promise of Purity'}
+            kicker={language === 'hi' ? 'हमारा संकल्प' : 'Our Promise'}
             title={
               language === 'hi'
-                ? 'विश्वास जो साफ़ प्रक्रिया और सीधी बात से बनता है।'
-                : 'Trust Built on Careful Handling and Straight Answers.'
-            }
-            description={
-              language === 'hi'
-                ? 'हम किसी भी काल्पनिक प्रमाणपत्र या अतिशयोक्तिपूर्ण दावे का उपयोग नहीं करते। हमारी प्राथमिकता स्वच्छता, प्राकृतिक स्वाद और पारदर्शी जानकारी है।'
-                : 'Rather than relying on invented badges or exaggerated claims, we focus on four practical standards behind every enquiry.'
+                ? 'साफ़ प्रक्रिया और सीधी बात से बना विश्वास।'
+                : 'Built on Careful Handling and Straight Answers.'
             }
             language={language}
           />
 
-          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 border-t border-[#F6F0E5]/20 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-8 border-t border-[#F8F7F2]/18 pt-9 sm:grid-cols-2 lg:grid-cols-4">
             {PURITY_PILLARS.map((pillar) => (
               <div key={pillar.title.en}>
                 <h3
-                  className={`text-lg font-semibold text-[#E3C16E] ${
+                  className={`text-lg font-semibold text-[#DEC07D] ${
                     language === 'hi' ? 'font-display-hi' : 'font-display-en'
                   }`}
                 >
                   {pillar.title[language]}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#F6F0E5]/85">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#F8F7F2]/85">
                   {pillar.description[language]}
                 </p>
               </div>
@@ -282,56 +330,54 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. Manufacturing & Processing Journey */}
+      {/* 7. Simple 5-Step Process */}
       <section
         id="process"
-        className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24"
+        className="mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20"
       >
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <SectionHeading
             kicker={
               language === 'hi'
                 ? 'निर्माण प्रक्रिया'
-                : 'Manufacturing & Processing'
+                : 'From Spice to Pack'
             }
             title={
               language === 'hi'
-                ? 'कच्चे मसाले से आपकी रसोई तक पाँच स्पष्ट चरण'
-                : 'Five Careful Steps from Whole Spice to Sealed Pack'
+                ? 'पाँच सरल और स्वच्छ चरण'
+                : 'Five Careful Steps'
             }
             language={language}
           />
           <button
             type="button"
             onClick={() => navigate('/quality')}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#641F2B] hover:text-[#4B151F]"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-[#13402A] hover:text-[#6A1B1F]"
           >
             <span>
-              {language === 'hi'
-                ? 'पूरी प्रक्रिया समझें'
-                : 'View quality & process'}
+              {language === 'hi' ? 'गुणवत्ता विवरण' : 'Quality & process'}
             </span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <ol className="mt-12 divide-y divide-[#DFD5C5] border-y border-[#DFD5C5]">
+        <ol className="mt-10 divide-y divide-[#DDD6C4] border-y border-[#DDD6C4]">
           {MANUFACTURING_STEPS.map((step) => (
             <li
               key={step.number}
-              className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+              className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
             >
-              <span className="font-display-en text-2xl font-medium tabular-nums text-[#C99A38] sm:col-span-2">
+              <span className="font-display-en text-xl font-semibold tabular-nums text-[#B08C45] sm:col-span-2">
                 {step.number}.
               </span>
               <h3
-                className={`text-xl font-semibold text-[#34302D] sm:col-span-4 ${
+                className={`text-lg font-semibold text-[#13402A] sm:col-span-4 ${
                   language === 'hi' ? 'font-display-hi' : 'font-display-en'
                 }`}
               >
                 {step.title[language]}
               </h3>
-              <p className="text-sm leading-relaxed text-[#5F5953] sm:col-span-6">
+              <p className="text-sm leading-relaxed text-[#565B53] sm:col-span-6">
                 {step.description[language]}
               </p>
             </li>
@@ -339,143 +385,13 @@ export function HomePage() {
         </ol>
       </section>
 
-      {/* 8. Why Choose Mishra Spices */}
-      <section className="border-y border-[#DFD5C5] bg-[#FFFFFF]">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
-          <SectionHeading
-            kicker={
-              language === 'hi' ? 'हमें क्यों चुनें' : 'Why Choose Mishra Spices'
-            }
-            title={
-              language === 'hi'
-                ? 'सादा भरोसा, हर दिन के खाने के लिए।'
-                : 'Dependable Basics for Everyday Cooking.'
-            }
-            language={language}
-          />
+      {/* 8. Zaika Zone — North Indian Recipes Slider */}
+      <ZaikaZoneSection />
 
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {WHY_CHOOSE_ITEMS.map((item) => (
-              <div
-                key={item.number}
-                className="flex items-start gap-5 border-t border-[#DFD5C5] pt-6"
-              >
-                <span className="font-display-en text-lg font-medium tabular-nums text-[#C99A38]">
-                  {item.number}
-                </span>
-                <div>
-                  <h3
-                    className={`text-lg font-semibold text-[#641F2B] ${
-                      language === 'hi' ? 'font-display-hi' : 'font-display-en'
-                    }`}
-                  >
-                    {item.title[language]}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5F5953]">
-                    {item.description[language]}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Recipes & Usage Inspiration */}
-      <section
-        id="recipes"
-        className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24"
-      >
-        <SectionHeading
-          kicker={
-            language === 'hi'
-              ? 'रसोई में उपयोग'
-              : 'Recipes & Usage Inspiration'
-          }
-          title={
-            language === 'hi'
-              ? 'रोज़ के व्यंजनों में मसालों का संतुलित इस्तेमाल'
-              : 'Simple Ways to Use Our Spices Every Day'
-          }
-          language={language}
-        />
-
-        <div className="mt-12 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-          {/* Featured Recipe with Bespoke Kitchen Photography */}
-          <article className="overflow-hidden rounded-lg border border-[#DFD5C5] bg-[#FFFFFF] lg:col-span-7">
-            <ResilientImage
-              src={BRAND_CONFIG.media.recipe}
-              alt="Yellow dal tadka in a hammered bronze handi garnished with roasted cumin and whole red chilli beside flatbread and spice bowls"
-              fallbackLabel={leadRecipe.title[language]}
-              className="aspect-[4/3] w-full border-b border-[#DFD5C5]/70"
-            />
-            <div className="p-6 sm:p-8">
-              <p className="text-xs text-[#5F5953]">
-                {leadRecipe.subtitle[language]}
-                <span aria-hidden="true" className="mx-2">
-                  ·
-                </span>
-                {leadRecipe.prepNote[language]}
-              </p>
-              <h3
-                className={`mt-2 text-2xl font-semibold text-[#641F2B] ${
-                  language === 'hi' ? 'font-display-hi' : 'font-display-en'
-                }`}
-              >
-                {leadRecipe.title[language]}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#5F5953] sm:text-base">
-                {leadRecipe.description[language]}
-              </p>
-              <p className="mt-5 border-t border-[#DFD5C5]/80 pt-4 text-xs text-[#34302D]">
-                <span className="font-semibold text-[#641F2B]">
-                  {language === 'hi' ? 'उपयुक्त मसाले: ' : 'Spices used: '}
-                </span>
-                {leadRecipe.spicesUsed[language]}
-              </p>
-            </div>
-          </article>
-
-          {/* Secondary Editorial Recipe Notes */}
-          <div className="flex flex-col justify-between gap-6 lg:col-span-5">
-            {secondaryRecipes.map((recipe) => (
-              <article
-                key={recipe.id}
-                className="flex flex-1 flex-col justify-center rounded-lg border border-[#DFD5C5] bg-[#FFFFFF] p-6 sm:p-8"
-              >
-                <p className="text-xs text-[#5F5953]">
-                  {recipe.subtitle[language]}
-                  <span aria-hidden="true" className="mx-2">
-                    ·
-                  </span>
-                  {recipe.prepNote[language]}
-                </p>
-                <h3
-                  className={`mt-2 text-xl font-semibold text-[#641F2B] ${
-                    language === 'hi' ? 'font-display-hi' : 'font-display-en'
-                  }`}
-                >
-                  {recipe.title[language]}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#5F5953]">
-                  {recipe.description[language]}
-                </p>
-                <p className="mt-5 border-t border-[#DFD5C5]/80 pt-4 text-xs text-[#34302D]">
-                  <span className="font-semibold text-[#641F2B]">
-                    {language === 'hi' ? 'उपयुक्त मसाले: ' : 'Spices used: '}
-                  </span>
-                  {recipe.spicesUsed[language]}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. Large WhatsApp Enquiry CTA */}
-      <section className="bg-[#343C2D] text-[#FFFFFF]">
-        <div className="mx-auto max-w-4xl px-5 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
-          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#E3C16E]">
+      {/* 9. Direct WhatsApp Banner */}
+      <section className="bg-[#0D2D1E] text-[#FFFFFF]">
+        <div className="mx-auto max-w-4xl px-5 py-16 text-center sm:px-6 lg:px-8">
+          <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#DEC07D]">
             {language === 'hi' ? 'सीधा संपर्क' : 'Direct Enquiry'}
           </p>
           <h2
@@ -484,35 +400,35 @@ export function HomePage() {
             }`}
           >
             {language === 'hi'
-              ? 'पैक साइज़, उपलब्धता या थोक पूछताछ के लिए व्हाट्सएप पर जुड़ें।'
-              : 'Questions about pack sizes, retail supply, or availability?'}
+              ? 'दरों की पुष्टि या कस्टम पैकिंग के लिए सीधे व्हाट्सएप करें।'
+              : 'Need today’s bulk rates or custom branded packing?'}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#F6F0E5]/85">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#F8F7F2]/80 sm:text-base">
             {language === 'hi'
-              ? 'घरेलू ग्राहक, खुदरा विक्रेता और डिस्ट्रीब्यूटर सीधे एक क्लिक में हमारी टीम को संदेश भेज सकते हैं।'
-              : 'Home cooks, retailers, and distributors can message the Mishra Spices desk directly with a pre-filled enquiry.'}
+              ? 'घरेलू ग्राहक, खुदरा विक्रेता और डिस्ट्रीब्यूटर सीधे एक क्लिक में हमारी टीम से जुड़ें।'
+              : 'Home cooks, retailers, and distributors can message our enquiry desk directly.'}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-[#C99A38] px-7 py-3 text-sm font-semibold tracking-[0.05em] uppercase text-[#1F1C19] transition-colors duration-150 hover:bg-[#dfb350]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-[#B08C45] px-7 py-3 text-sm font-semibold tracking-[0.05em] uppercase text-[#0D2D1E] transition-colors duration-150 hover:bg-[#DEC07D]"
             >
-              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <WhatsAppIcon className="h-4 w-4 shrink-0" />
               <span>ENQUIRE ON WHATSAPP</span>
             </a>
           </div>
-          <p className="mt-4 text-xs text-[#F6F0E5]/65">
+          <p className="mt-4 text-xs text-[#F8F7F2]/65">
             {BRAND_CONFIG.whatsapp.note[language]}
           </p>
         </div>
       </section>
 
-      {/* 11. Contact Section */}
+      {/* 10. Clean Contact Section */}
       <section
         id="contact"
-        className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:px-8 lg:py-24"
+        className="mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20"
       >
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -526,40 +442,42 @@ export function HomePage() {
               description={
                 language === 'hi'
                   ? 'चाहे आपको किसी खास मसाले की जानकारी चाहिए या व्यापारिक पूछताछ करनी हो, नीचे दिया फ़ॉर्म भरें या सीधे व्हाट्सएप करें।'
-                  : 'Share your product or trade question below. We keep our placeholder contact notes transparent until official numbers are updated.'
+                  : 'Share your product or trade question below, or call and WhatsApp us directly on +91 9122433365. Email and office address are pending final update.'
               }
               language={language}
             />
 
-            <dl className="mt-8 space-y-5 border-t border-[#DFD5C5] pt-6 text-sm">
+            <dl className="mt-8 space-y-5 border-t border-[#DDD6C4] pt-6 text-sm">
               <div className="flex items-start gap-3">
                 <Phone
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#641F2B]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#13402A]"
                   aria-hidden="true"
                 />
                 <div>
-                  <dt className="font-medium text-[#34302D]">
+                  <dt className="font-medium text-[#1F2420]">
                     {language === 'hi' ? 'फ़ोन एवं व्हाट्सएप' : 'Phone & WhatsApp'}
                   </dt>
-                  <dd className="mt-0.5 tabular-nums text-[#5F5953]">
-                    {BRAND_CONFIG.contact.phoneDisplay}{' '}
-                    <span className="text-xs">
-                      ({language === 'hi' ? 'प्लेसहोल्डर' : 'placeholder'})
-                    </span>
+                  <dd className="mt-0.5 tabular-nums text-[#565B53]">
+                    <a
+                      href="tel:+919122433365"
+                      className="transition-colors hover:text-[#13402A] hover:underline"
+                    >
+                      {BRAND_CONFIG.contact.phoneDisplay}
+                    </a>
                   </dd>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <Mail
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#641F2B]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#13402A]"
                   aria-hidden="true"
                 />
                 <div>
-                  <dt className="font-medium text-[#34302D]">
+                  <dt className="font-medium text-[#1F2420]">
                     {language === 'hi' ? 'ईमेल' : 'Email'}
                   </dt>
-                  <dd className="mt-0.5 break-all text-[#5F5953]">
+                  <dd className="mt-0.5 break-all text-[#565B53]">
                     {BRAND_CONFIG.contact.email}
                   </dd>
                 </div>
@@ -567,14 +485,14 @@ export function HomePage() {
 
               <div className="flex items-start gap-3">
                 <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#641F2B]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#13402A]"
                   aria-hidden="true"
                 />
                 <div>
-                  <dt className="font-medium text-[#34302D]">
+                  <dt className="font-medium text-[#1F2420]">
                     {language === 'hi' ? 'पता' : 'Location'}
                   </dt>
-                  <dd className="mt-0.5 text-[#5F5953]">
+                  <dd className="mt-0.5 text-[#565B53]">
                     {BRAND_CONFIG.contact.location[language]}
                   </dd>
                 </div>

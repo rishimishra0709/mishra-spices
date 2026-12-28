@@ -23,18 +23,25 @@
   - Featured Products (uniform cards, no fake prices/ratings).
   - About Mishra Spices, Our Promise of Purity, Manufacturing Journey, Why Choose, Recipes & Usage Inspiration, Large WhatsApp CTA, Contact Section.
   - Testimonials intentionally omitted (no genuine testimonials provided yet).
-- [x] **Remaining 7 Pages**
+- [x] **Remaining Pages & Pre-Publish Additions**
   - About Us, Products (category filter + bilingual search + empty state), Quality & Manufacturing, Contact Us, FAQ (accessible accordion + `FAQPage` JSON-LD), Privacy Policy, Terms & Conditions.
+  - Added Wholesale & Bulk Enquiries (`/wholesale`), Recipes & Usage Guide (`/recipes`), Disclaimer (`/disclaimer`), and bilingual 404 Not Found recovery page.
+- [x] **Hero Animation, Official WhatsApp Icon & Professional Footer**
+  - Upgraded Hero into a smooth cross-fading Ken Burns animated slideshow across 4 custom wide-format spice photographs with play/pause and progress indicators.
+  - Replaced generic chat icons everywhere with the official WhatsApp logo mark and green badge on the floating CTA.
+  - Upgraded Footer with an honest 5-point brand trust strip (no fake certifications or ratings), structured multi-column navigation, and Back to top control.
 - [x] **SEO & Documentation**
-  - Added route-level metadata updates, `Organization` JSON-LD, `public/robots.txt`, `public/sitemap.xml`.
+  - Added route-level metadata updates for all 11 indexed routes + 404, `Organization` JSON-LD, `public/robots.txt`, `public/sitemap.xml`.
   - Created `README.md`, `docs/BRAND_GUIDELINES.md`, `docs/FUTURE_ECOMMERCE.md`, `docs/TASK_TRACKER.md`.
 
 ## Remaining Owner Tasks Before Public Launch
 
-- [ ] Supply official WhatsApp Business number and contact email/address in `src/data/brand.ts`.
-- [ ] Confirm final SKU list, pack sizes, ingredients, and product-specific photos in `src/data/products.ts`.
+- [x] Official WhatsApp Business / Call number integrated (`+91 9122433365`).
+- [x] Complete 30-item product catalogue, published ₹/kg rates, No MOQ loose bulk rule, custom branded packing terms, shipping offer (`Free shipping on orders up to ₹649`), and downloadable PDF integrated from official PDF document.
+- [ ] Supply official email address and physical office/facility address in `src/data/brand.ts`.
+- [ ] Optionally replace illustrative product photography with final pack shots in `src/data/products.ts`.
 - [ ] Replace `example-mishraspices.in` in `public/robots.txt` and `public/sitemap.xml`.
 - [ ] Supply verified regulatory/quality details (if desired to publish on `/quality`).
 - [ ] Supply genuine customer testimonials (optional, only real attributed quotes).
-- [ ] Review Privacy Policy and Terms & Conditions with legal counsel.
+- [ ] Review Privacy Policy, Terms & Conditions, and Disclaimer with legal counsel.
 - [ ] Optionally connect a real backend email endpoint for the Contact Form.

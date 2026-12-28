@@ -25,11 +25,11 @@ export function SectionHeading({
   const secondaryFont =
     language === 'hi' ? 'font-display-en' : 'font-display-hi';
 
-  const kickerColor = theme === 'dark' ? 'text-[#E3C16E]' : 'text-[#641F2B]';
-  const titleColor = theme === 'dark' ? 'text-[#FFFFFF]' : 'text-[#641F2B]';
+  const kickerColor = theme === 'dark' ? 'text-[#DEC07D]' : 'text-[#B08C45]';
+  const titleColor = theme === 'dark' ? 'text-[#FFFFFF]' : 'text-[#13402A]';
   const secondaryColor =
-    theme === 'dark' ? 'text-[#F6F0E5]/80' : 'text-[#5F5953]';
-  const descColor = theme === 'dark' ? 'text-[#F6F0E5]/85' : 'text-[#5F5953]';
+    theme === 'dark' ? 'text-[#F8F7F2]/80' : 'text-[#565B53]';
+  const descColor = theme === 'dark' ? 'text-[#F8F7F2]/85' : 'text-[#565B53]';
 
   return (
     <div className={isCenter ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
