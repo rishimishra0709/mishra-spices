@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace example domain with the official production domain before launch
+Sitemap: https://example-mishraspices.in/sitemap.xml

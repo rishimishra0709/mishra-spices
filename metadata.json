@@ -1,0 +1,6 @@
+{
+  "name": "Mishra Spices",
+  "description": "Pure Spices. Honest Flavours. Bilingual Indian spice brand website showcasing whole spices, powdered spices, and blended masalas with WhatsApp enquiry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
