@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { AnnouncementBar } from './components/layout/AnnouncementBar';
+import { EnquiryCartDrawer } from './components/layout/EnquiryCartDrawer';
 import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
@@ -14,6 +16,7 @@ import { FaqPage } from './pages/FaqPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPage } from './pages/PrivacyPage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ProductsPage } from './pages/ProductsPage';
 import { QualityPage } from './pages/QualityPage';
 import { RecipesPage } from './pages/RecipesPage';
@@ -28,6 +31,8 @@ function PageRouter() {
       return <AboutPage />;
     case '/products':
       return <ProductsPage />;
+    case '/product':
+      return <ProductDetailPage />;
     case '/quality':
       return <QualityPage />;
     case '/recipes':
@@ -55,13 +60,15 @@ function PageRouter() {
 export default function App() {
   return (
     <AppProvider>
-      <div className="flex min-h-screen flex-col bg-[#F8F7F2] text-[#1F2420]">
+      <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#1F1B1A]">
+        <AnnouncementBar />
         <Navbar />
         <main className="flex-1">
           <PageRouter />
         </main>
         <Footer />
         <FloatingWhatsApp />
+        <EnquiryCartDrawer />
       </div>
     </AppProvider>
   );

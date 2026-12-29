@@ -26,9 +26,9 @@ export function CatalogueRateSheet({
   return (
     <div className="overflow-hidden rounded-lg border border-[#DDD6C4] bg-[#FFFFFF] shadow-sm">
       {/* Ledger Header Bar */}
-      <div className="flex flex-col items-start justify-between gap-4 border-b border-[#DDD6C4] bg-[#13402A] px-4 py-4 text-[#FFFFFF] sm:flex-row sm:items-center sm:px-6">
+      <div className="flex flex-col items-start justify-between gap-4 border-b border-[#E5DCD0] bg-[#6A1B1F] px-4 py-4 text-[#FFFFFF] sm:flex-row sm:items-center sm:px-6">
         <div className="min-w-0">
-          <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#DEC07D]">
+          <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#E5BE5C]">
             {language === 'hi'
               ? 'आधिकारिक थोक दर सूची'
               : 'Indicative Rate Catalogue'}
@@ -49,7 +49,7 @@ export function CatalogueRateSheet({
           target="_blank"
           rel="noopener noreferrer"
           download
-          className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-[#DEC07D]/60 bg-[#0D2D1E]/60 px-3.5 py-2 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#DEC07D] hover:text-[#0D2D1E] sm:w-auto"
+          className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#E5BE5C]/70 bg-[#4B0F13]/70 px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#E5BE5C] hover:text-[#4B0F13] sm:w-auto"
         >
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
           <span>

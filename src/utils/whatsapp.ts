@@ -27,11 +27,13 @@ export function getGeneralWhatsAppUrl(language: Language): string {
 export function getProductWhatsAppUrl(
   product: Pick<ProductItem, 'nameEn' | 'nameHi' | 'priceLabel' | 'hasPublishedRate'>,
   language: Language,
-  packOption?: string
+  packOption?: string,
+  quantity?: number
 ): string {
   const rateText = product.priceLabel[language];
-  const packLineHi = packOption ? ` · पैक/मात्रा: ${packOption}` : '';
-  const packLineEn = packOption ? ` · Pack/Supply: ${packOption}` : '';
+  const qtyText = quantity && quantity > 1 ? ` × ${quantity}` : '';
+  const packLineHi = packOption ? ` · पैक/मात्रा: ${packOption}${qtyText}` : '';
+  const packLineEn = packOption ? ` · Pack/Supply: ${packOption}${qtyText}` : '';
   const message =
     language === 'hi'
       ? `नमस्ते मिश्रा मसाले टीम, मुझे "${product.nameHi} (${product.nameEn})" के बारे में जानकारी चाहिए। ${
@@ -43,6 +45,63 @@ export function getProductWhatsAppUrl(
             : 'Listed as: Price on Request'
         }${packLineEn}. No MOQ for loose bulk supply — please confirm availability and current rate.`;
   return buildWhatsAppUrl(message);
+}
+
+export interface CartWhatsAppItem {
+  productNameEn: string;
+  productNameHi: string;
+  packOption: string;
+  quantity: number;
+  pricePerKg: number | null;
+  priceLabel: string;
+}
+
+/**
+ * Builds a single consolidated WhatsApp enquiry message for multiple selected spices.
+ */
+export function getEnquiryCartWhatsAppUrl(
+  items: CartWhatsAppItem[],
+  language: Language,
+  note?: string
+): string {
+  if (items.length === 0) {
+    return getGeneralWhatsAppUrl(language);
+  }
+
+  const lines =
+    language === 'hi'
+      ? [
+          'नमस्ते मिश्रा मसाले टीम, मुझे निम्नलिखित मसालों की दरें और उपलब्धता चाहिए:',
+          '',
+          ...items.map(
+            (item, idx) =>
+              `${idx + 1}. ${item.productNameHi} (${item.productNameEn}) — पैक: ${item.packOption} × ${item.quantity} (${item.priceLabel})`
+          ),
+        ]
+      : [
+          'Hello Mishra Spices team, I would like current rates & availability for this enquiry list:',
+          '',
+          ...items.map(
+            (item, idx) =>
+              `${idx + 1}. ${item.productNameEn} (${item.productNameHi}) — Pack: ${item.packOption} × ${item.quantity} (${item.priceLabel})`
+          ),
+        ];
+
+  if (note?.trim()) {
+    lines.push(
+      '',
+      language === 'hi' ? `नोट/शहर: ${note.trim()}` : `Note / City: ${note.trim()}`
+    );
+  }
+
+  lines.push(
+    '',
+    language === 'hi'
+      ? 'कृपया अंतिम दर, पैकिंग और डिस्पैच समय साझा करें।'
+      : 'Please confirm final rates, packing options, and dispatch timeline.'
+  );
+
+  return buildWhatsAppUrl(lines.join('\n'));
 }
 
 /**

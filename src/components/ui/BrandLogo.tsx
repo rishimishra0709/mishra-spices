@@ -23,7 +23,7 @@ export function BrandLogo({
   if (variant === 'wordmark') {
     return (
       <span
-        className={`relative inline-flex items-center justify-center overflow-hidden bg-[#F8F7F3] ${className}`}
+        className={`relative inline-flex items-center justify-center overflow-hidden bg-[#FFFFFF] ${className}`}
       >
         <img
           src={BRAND_CONFIG.media.logoWordmark}
@@ -31,7 +31,7 @@ export function BrandLogo({
           loading="eager"
           decoding="async"
           referrerPolicy="no-referrer"
-          className="h-full w-full scale-[1.82] object-cover object-center select-none"
+          className="h-full w-full scale-[1.82] object-cover object-center mix-blend-multiply select-none"
         />
       </span>
     );

@@ -9,6 +9,9 @@ export interface BilingualText {
  * Central brand configuration for Mishra Spices.
  * Contact phone, WhatsApp, catalogue PDF, and bulk supply terms are synced
  * directly with the official catalogue document: Misra_Spices_Updated_Product_Catalogue_v2.pdf
+ *
+ * NOTE: Email, physical address, hours, and social handles below are populated
+ * with mock preview values (flagged isPlaceholder: true) — replace before public launch.
  */
 export const BRAND_CONFIG = {
   name: {
@@ -52,12 +55,14 @@ export const BRAND_CONFIG = {
     } as BilingualText,
   },
   colors: {
-    primaryForest: '#13402A',
-    primaryForestDark: '#0D2D1E',
-    secondaryMaroon: '#6A1B1F',
-    backgroundIvory: '#F8F7F2',
-    accentGold: '#B08C45',
-    bodyText: '#1F2420',
+    primaryMaroon: '#6A1B1F',
+    primaryMaroonDark: '#4B0F13',
+    secondaryForest: '#13402A',
+    backgroundWhite: '#FFFFFF',
+    backgroundCream: '#FAF7F2',
+    accentGold: '#C99A38',
+    accentGoldBright: '#E5BE5C',
+    bodyText: '#1F1B1A',
     white: '#FFFFFF',
   },
   /**
@@ -73,22 +78,24 @@ export const BRAND_CONFIG = {
     } as BilingualText,
   },
   contact: {
-    isPlaceholder: false,
-    email: 'enquiries@example-mishraspices.in',
+    isPlaceholder: true, // Email, address, hours are mock preview values — replace before launch
+    email: 'care@mishraspices.in',
     emailIsPlaceholder: true,
     phoneDisplay: '+91 9122433365',
     location: {
-      en: 'Pan-India Bulk & Wholesale Dispatch (Office address to be updated)',
-      hi: 'संपूर्ण भारत में थोक एवं खुदरा आपूर्ति (कार्यालय पता जल्द अपडेट होगा)',
+      en: 'Plot 14, Spice Market Road, Patna – 800001, Bihar, India (Sample Address)',
+      hi: 'प्लॉट 14, स्पाइस मार्केट रोड, पटना – 800001, बिहार, भारत (सांकेतिक पता)',
     } as BilingualText,
     hours: {
-      en: 'Call / WhatsApp directly for enquiries & rate confirmation',
-      hi: 'पूछताछ और दरों की पुष्टि के लिए सीधे कॉल / व्हाट्सएप करें',
+      en: 'Mon – Sat · 9:30 AM – 7:00 PM IST',
+      hi: 'सोम – शनि · सुबह 9:30 – शाम 7:00 बजे',
     } as BilingualText,
   },
   social: {
-    instagram: '',
-    facebook: '',
+    // Mock preview URLs — replace with official brand handles before launch
+    instagram: 'https://instagram.com/mishraspices',
+    facebook: 'https://facebook.com/mishraspices',
+    youtube: 'https://youtube.com/@mishraspices',
   },
   contactForm: {
     backendConnected: false,
@@ -107,6 +114,12 @@ export const BRAND_CONFIG = {
       '/src/assets/images/pack_coriander_powder_1798461143177.jpg',
     packGaramMasala:
       '/src/assets/images/pack_garam_masala_1798461141249.jpg',
+    packCuminPowder: '/src/assets/images/pack_cumin_powder.jpg',
+    packBlackPepper: '/src/assets/images/pack_black_pepper.jpg',
+    packBlackPepperPowder: '/src/assets/images/pack_black_pepper_powder.jpg',
+    packBiryaniMasala: '/src/assets/images/pack_biryani_masala.jpg',
+    promoCustomPacking: '/src/assets/images/promo_custom_packing.jpg',
+    promoBulkSacks: '/src/assets/images/promo_bulk_sacks.jpg',
     recipeButterChicken:
       '/src/assets/images/recipe_butter_chicken_1798461144048.jpg',
     recipeShahiPaneer:
